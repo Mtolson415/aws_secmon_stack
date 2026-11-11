@@ -18,3 +18,12 @@ This project explains how to set up security monitoring in an AWS environment us
 
 ## Why this matters
 Security monitoring is required for detecting incidents, meeting compliance requirements, and maintaining visibility in cloud environments.
+
+## Current status and learning guides
+
+README-only AWS security monitoring concept; no infrastructure or detection evidence is implemented.
+
+- [Documentation and options](docs/README.md)
+- [Review, risks, and completion sequence](docs/PROJECT-REVIEW.md)
+
+Maintain these guides with changes to setup, APIs, dependencies, decisions, and measured results.
