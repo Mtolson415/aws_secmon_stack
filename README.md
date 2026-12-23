@@ -1,29 +1,24 @@
-# aws_secmon_stack
 # AWS Security Monitoring Stack
 
-## What this project is
-This project explains how to set up security monitoring in an AWS environment using AWS-native services.
+**Architecture study · Monitoring** · [Continue to incident response](https://github.com/Mtolson415/AWS_Incident_Response_Automation)
 
-## Services used
-- CloudTrail – records all API activity in an AWS account
-- GuardDuty – detects suspicious or malicious behavior
-- AWS Config – tracks configuration changes and compliance
-- Security Hub – central place to view security findings
+How would you investigate a change to an AWS resource? Start with the recorded action, compare the resource configuration, then check for related findings.
 
-## How it works (in simple terms)
-1. CloudTrail logs everything that happens in the AWS account
-2. GuardDuty analyzes logs to find threats
-3. AWS Config tracks changes and checks rules
-4. Security Hub brings all security alerts together
+| Question | Source | What to inspect |
+| --- | --- | --- |
+| Who made the change? | CloudTrail | Identity, event time and recorded API call |
+| What changed? | AWS Config | Configuration history for the recorded resource |
+| Did the activity trigger a detection? | GuardDuty | Finding type, severity and affected resource |
+| Are other findings related? | Security Hub | Findings from enabled integrations for the same resource |
 
-## Why this matters
-Security monitoring is required for detecting incidents, meeting compliance requirements, and maintaining visibility in cloud environments.
+## Evidence to collect
 
-## Current status and learning guides
+A future lab should document the enabled event sources, capture a controlled change and compare its timestamp with the configuration history. Record any missing evidence. A configuration change alone does not guarantee a GuardDuty finding.
 
-README-only AWS security monitoring concept; no infrastructure or detection evidence is implemented.
+**Scope** · This repository documents a proposed monitoring design. It contains no deployed infrastructure or captured detection results.
 
-- [Documentation and options](docs/README.md)
-- [Review, risks, and completion sequence](docs/PROJECT-REVIEW.md)
+[Documentation and options](docs/README.md) · [Risks and next steps](docs/PROJECT-REVIEW.md)
 
-Maintain these guides with changes to setup, APIs, dependencies, decisions, and measured results.
+---
+
+[Michael Tolson](https://github.com/Mtolson415) · [Portfolio](https://miketolson.com/)
